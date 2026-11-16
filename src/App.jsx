@@ -248,9 +248,9 @@ export default function App() {
             </strong>{" "}
             (ou área correlatas) na região de Belo Horizonte, com início
             previsto para 2027. Cursando o último ano de Engenharia de
-            Computação, tenho apenas uma disciplina teórica e o TCC 2 pendentes.
-            Isso me garante ampla disponibilidade de horário e foco total para
-            uma imersão real no mercado de trabalho.
+            Computação, tenho apenas uma disciplina teórica e <i>TCC II </i>
+            pendentes. Isso me garante ampla disponibilidade de horário e foco
+            total para uma imersão real no mercado de trabalho.
           </p>
         </div>
       </div>
