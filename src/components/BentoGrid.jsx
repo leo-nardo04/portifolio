@@ -18,6 +18,7 @@ export const BentoCard = ({
   description,
   Icon,
   badge,
+  ctaLabel = "Ver detalhes",
   className,
   onClick,
 }) => (
@@ -50,7 +51,7 @@ export const BentoCard = ({
 
     <div className="mt-3 sm:mt-4 flex w-full transform-gpu flex-row items-center opacity-80 transition-all duration-300 group-hover:opacity-100">
       <span className="text-emerald-400 text-xs sm:text-sm font-medium flex items-center gap-2">
-        Ver detalhes{" "}
+        {ctaLabel}{" "}
         <span className="text-base sm:text-lg leading-none transition-transform group-hover:translate-x-1">
           →
         </span>

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import {
   FaXmark,
   FaGlobe,
@@ -7,8 +7,11 @@ import {
   FaFileLines,
   FaVideo,
 } from "react-icons/fa6";
+import { useLanguage } from "../context/languageContext";
 
 const ExperienceModal = ({ isOpen, onClose, experience }) => {
+  const { t } = useLanguage();
+
   // Prevenir scroll do body quando o modal está aberto
   useEffect(() => {
     if (isOpen) {
@@ -33,8 +36,9 @@ const ExperienceModal = ({ isOpen, onClose, experience }) => {
   if (!isOpen || !experience) return null;
 
   // Função auxiliar para renderizar o ícone e estilo correto baseado no tipo de link
-  const getLinkConfig = (type) => {
-    switch (type.toLowerCase()) {
+  const getLinkConfig = (link) => {
+    const key = (link.kind || link.type).toLowerCase();
+    switch (key) {
       case "web":
         return {
           icon: <FaGlobe />,
@@ -48,6 +52,7 @@ const ExperienceModal = ({ isOpen, onClose, experience }) => {
           color: "bg-pink-600 hover:bg-pink-500",
         };
       case "artigo":
+      case "article":
         return {
           icon: <FaFileLines />,
           color: "bg-slate-700 hover:bg-slate-600",
@@ -77,7 +82,7 @@ const ExperienceModal = ({ isOpen, onClose, experience }) => {
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 rounded-full transition-colors"
-          aria-label="Fechar modal"
+          aria-label={t.experiences.modal.closeAriaLabel}
         >
           <FaXmark className="text-xl" />
         </button>
@@ -113,7 +118,7 @@ const ExperienceModal = ({ isOpen, onClose, experience }) => {
         {experience.tags && experience.tags.length > 0 && (
           <div className="mb-8">
             <h4 className="text-sm font-semibold text-slate-200 uppercase tracking-wider mb-3">
-              Competências & Ferramentas
+              {t.experiences.modal.skillsHeading}
             </h4>
             <div className="flex flex-wrap gap-2">
               {experience.tags.map((tag, index) => (
@@ -132,7 +137,7 @@ const ExperienceModal = ({ isOpen, onClose, experience }) => {
         {experience.links && experience.links.length > 0 && (
           <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-800">
             {experience.links.map((link, index) => {
-              const { icon, color } = getLinkConfig(link.type);
+              const { icon, color } = getLinkConfig(link);
               return (
                 <a
                   key={index}

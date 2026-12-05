@@ -1,9 +1,11 @@
 import { useState } from "react";
 import Header from "./components/Header";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 import { BentoGrid, BentoCard } from "./components/BentoGrid";
 import ExperienceModal from "./components/ExperienceModal";
 import { ContainerScroll } from "./components/ContainerScroll";
-import { experiencesData } from "./data/experiences";
+import { experiencesByLang } from "./data/experiences";
+import { useLanguage } from "./context/languageContext";
 
 import {
   FaCode,
@@ -21,29 +23,6 @@ import {
   FaCalculator,
   FaArrowUp,
 } from "react-icons/fa6";
-
-const timelineData = [
-  {
-    date: "2022 - 2024",
-    role: "Base e Impacto: Ensino Social (CITinova/ESF) e Liderança (CAAT)",
-  },
-  {
-    date: "2025",
-    role: "Pesquisa & Web Dev: Iniciação Científica (PIBIC) e Atlas EJ",
-  },
-  {
-    date: "Fev 2026",
-    role: "Educação Tech: Ensinando Lógica e Python para Jovens (Kodland)",
-  },
-  {
-    date: "Set 2026",
-    role: "Imersão Técnica: Monitoria C++ (UNIFEI) e Apoio em Dados (Microlins)",
-  },
-  {
-    date: "2027",
-    role: "O Próximo Salto: Estágio em Software/Dados no mercado de BH",
-  },
-];
 
 const getIcon = (id) => {
   switch (id) {
@@ -68,47 +47,12 @@ const getIcon = (id) => {
   }
 };
 
-const pipelineSteps = [
-  {
-    step: "01",
-    phase: "1. Entrada",
-    title: "Código C++",
-    badge: "POO / Ponteiros",
-    icon: FaFileCode,
-    desc: "Estruturas de Dados e memória",
-  },
-  {
-    step: "02",
-    phase: "2. Agente IA",
-    title: "Extração de Estado",
-    badge: "Core do TCC",
-    icon: FaMicrochip,
-    desc: "Parser de frames, Heap e Stack",
-    highlight: true,
-  },
-  {
-    step: "03",
-    phase: "3. Render",
-    title: "Remotion",
-    badge: "React Video",
-    icon: FaReact,
-    desc: "Composição determinística",
-  },
-  {
-    step: "04",
-    phase: "4. Saída",
-    title: "Vídeo Didático",
-    badge: "60 FPS / MP4",
-    icon: FaFileVideo,
-    desc: "Animação pedagógica dos conceitos",
-  },
-];
+const pipelineIcons = [FaFileCode, FaMicrochip, FaReact, FaFileVideo];
 
 // Configuração dos filtros com cores e IDs correspondentes
 const filterMapping = {
   dev: {
     id: "dev",
-    label: "Dev",
     count: 3,
     colorClass: "cyan",
     activeBorder: "border-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.4)]",
@@ -118,7 +62,6 @@ const filterMapping = {
   },
   dados: {
     id: "dados",
-    label: "Dados",
     count: 2,
     colorClass: "fuchsia",
     activeBorder: "border-fuchsia-500 shadow-[0_0_15px_rgba(217,70,239,0.4)]",
@@ -128,7 +71,6 @@ const filterMapping = {
   },
   ensino: {
     id: "ensino",
-    label: "Ensino",
     count: 5,
     colorClass: "amber",
     activeBorder: "border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.4)]",
@@ -139,8 +81,26 @@ const filterMapping = {
 };
 
 export default function App() {
-  const [selectedExp, setSelectedExp] = useState(null);
-  const [activeFilter, setActiveFilter] = useState(null); // <-- O estado que estava a faltar
+  const { language, t } = useLanguage();
+  const [selectedExpId, setSelectedExpId] = useState(null);
+  const [activeFilter, setActiveFilter] = useState(null);
+
+  const experiencesData = experiencesByLang[language];
+  const timelineData = t.timeline.items;
+  const pipelineSteps = t.tcc.steps.map((step, index) => ({
+    ...step,
+    icon: pipelineIcons[index],
+  }));
+
+  const selectedExpRaw = selectedExpId
+    ? experiencesData.find((exp) => exp.id === selectedExpId)
+    : null;
+  const selectedExp = selectedExpRaw
+    ? {
+        ...selectedExpRaw,
+        icon: selectedExpRaw.icon || getIcon(selectedExpRaw.id),
+      }
+    : null;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -163,15 +123,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen font-sans bg-slate-950 text-slate-100 bg-dots flex flex-col">
+      {/* 0. SELETOR DE IDIOMA */}
+      <div className="w-[90%] max-w-[1400px] mx-auto pt-4 sm:pt-6 flex justify-end relative z-30">
+        <LanguageSwitcher />
+      </div>
+
       {/* 1. HEADER */}
-      <div className="w-[90%] max-w-[1400px] mx-auto pt-6 sm:pt-12">
+      <div className="w-[90%] max-w-[1400px] mx-auto pt-2 sm:pt-4">
         <Header />
       </div>
 
       {/* 2. TIMELINE INTERATIVA */}
       <div className="w-[90%] max-w-5xl mx-auto my-12 relative z-10">
         <h2 className="text-2xl font-bold text-emerald-400 text-center mb-12">
-          Timeline Resumida
+          {t.timeline.heading}
         </h2>
 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between relative px-0 md:px-4">
@@ -238,19 +203,17 @@ export default function App() {
         <div className="bg-slate-900/60 backdrop-blur-md border border-emerald-500/20 rounded-2xl p-6 md:p-8 shadow-lg shadow-emerald-900/10 transition-all hover:border-emerald-500/40">
           <h2 className="text-emerald-400 text-center font-mono text-sm mb-6 uppercase tracking-widest flex items-center justify-center gap-3">
             <span className="w-8 h-px bg-emerald-500/30"></span>
-            Próximos Passos
+            {t.objective.heading}
             <span className="w-8 h-px bg-emerald-500/30"></span>
           </h2>
           <p className="text-slate-300 text-justify text-lg md:text-xl leading-relaxed">
-            Busco oportunidades de{" "}
+            {t.objective.part1}
             <strong className="text-emerald-300 font-semibold">
-              estágio ou trainee em Engenharia de Software e Análise de Dados
-            </strong>{" "}
-            (ou área correlatas) na região de Belo Horizonte, com início
-            previsto para 2027. Cursando o último ano de Engenharia de
-            Computação, tenho apenas uma disciplina teórica e <i>TCC II </i>
-            pendentes. Isso me garante ampla disponibilidade de horário e foco
-            total para uma imersão real no mercado de trabalho.
+              {t.objective.highlight}
+            </strong>
+            {t.objective.part2}
+            <i>{t.objective.thesis}</i>
+            {t.objective.part3}
           </p>
         </div>
       </div>
@@ -261,7 +224,7 @@ export default function App() {
         className="w-[90%] max-w-[1400px] mx-auto py-16 flex flex-col gap-6 relative z-10"
       >
         <h2 className="text-2xl font-bold text-emerald-400 text-center mb-2">
-          Trajetória & Projetos
+          {t.experiences.heading}
         </h2>
 
         {/* Botões de Filtro */}
@@ -272,13 +235,13 @@ export default function App() {
               <button
                 key={filter.id}
                 onClick={() => setActiveFilter(isActive ? null : filter.id)}
-                className={`px-5 py-2 rounded-full border text-sm font-mono transition-all duration-300 ${
+                className={`px-5 py-2 rounded-full border text-sm font-mono transition-all duration-300 cursor-pointer ${
                   isActive
                     ? filter.btnActive
                     : `bg-slate-900 border-slate-700 text-slate-400 ${filter.btnHover}`
                 }`}
               >
-                {filter.label}{" "}
+                {t.experiences.filters[filter.id]}{" "}
                 <span className="opacity-70">({filter.count})</span>
               </button>
             );
@@ -307,9 +270,10 @@ export default function App() {
                 name={exp.title}
                 description={exp.description || exp.summary}
                 badge={exp.category}
+                ctaLabel={t.experiences.viewDetails}
                 Icon={resolvedIcon}
                 className={`col-span-1 transition-all duration-500 ease-in-out ${highlightClasses}`}
-                onClick={() => setSelectedExp({ ...exp, icon: resolvedIcon })}
+                onClick={() => setSelectedExpId(exp.id)}
               />
             );
           })}
@@ -322,19 +286,16 @@ export default function App() {
           titleComponent={
             <div className="flex flex-col items-center justify-center gap-3 sm:gap-4 px-2 sm:px-4 pb-2 sm:pb-4 mt-2 sm:mt-6">
               <span className="w-fit px-4 py-1.5 sm:px-6 sm:py-2 rounded-full border border-emerald-500/80 text-emerald-400 text-xs sm:text-sm md:text-base font-mono font-bold bg-emerald-400/10 mb-2 sm:mb-4">
-                TCC em Andamento
+                {t.tcc.badge}
               </span>
               <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-slate-100 tracking-tight leading-tight max-w-4xl text-center">
-                Automação Visual no Ensino de POO
+                {t.tcc.title}
                 <span className="text-slate-400 text-base sm:text-xl md:text-3xl mt-2 sm:mt-4 block font-normal leading-relaxed">
-                  Integrando Agentes de IA e Remotion para Estruturas de Dados
-                  em C++
+                  {t.tcc.subtitle}
                 </span>
               </h1>
               <p className="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-3xl text-center mt-3 sm:mt-6">
-                Desenvolvimento de um pipeline automatizado para converter
-                código C++ em animações didáticas. O foco é facilitar a
-                compreensão de conceitos abstratos de memória e ponteiros.
+                {t.tcc.description}
               </p>
             </div>
           }
@@ -344,7 +305,7 @@ export default function App() {
             <div className="relative z-10 w-full max-w-5xl flex flex-col items-center gap-4 sm:gap-6 lg:gap-10">
               <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs sm:text-sm border-b border-slate-800 pb-2">
                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Pipeline de Renderização Automatizada
+                {t.tcc.pipelineHeading}
               </div>
               <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between w-full gap-2 sm:gap-3 lg:gap-2 max-w-md lg:max-w-none mx-auto">
                 {pipelineSteps.map((item, index) => (
@@ -394,14 +355,13 @@ export default function App() {
       <footer className="w-full border-t border-slate-800 mt-auto bg-slate-950/80 backdrop-blur-sm relative z-10 py-6">
         <div className="w-[90%] max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm font-mono text-center md:text-left">
-            © {new Date().getFullYear()} Leonardo Tiago. Desenvolvido com React
-            & Tailwind CSS.
+            © {new Date().getFullYear()} {t.footer.copyright}
           </p>
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-400/10 hover:border-emerald-400 transition-all duration-300 text-sm font-semibold group shadow-lg"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-400/10 hover:border-emerald-400 transition-all duration-300 text-sm font-semibold group shadow-lg cursor-pointer"
           >
-            Voltar ao Início
+            {t.footer.backToTop}
             <FaArrowUp className="group-hover:-translate-y-1 transition-transform" />
           </button>
         </div>
@@ -411,7 +371,7 @@ export default function App() {
       <ExperienceModal
         experience={selectedExp}
         isOpen={!!selectedExp}
-        onClose={() => setSelectedExp(null)}
+        onClose={() => setSelectedExpId(null)}
       />
     </div>
   );

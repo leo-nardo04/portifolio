@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 import perfilImg from "../assets/perfil.png";
+import { useLanguage } from "../context/languageContext";
 
 export default function Header() {
   const [emailCopied, setEmailCopied] = useState(false);
+  const { t } = useLanguage();
 
   const handleCopyEmail = (e) => {
     e.preventDefault();
@@ -16,7 +18,7 @@ export default function Header() {
     <header className="flex flex-col-reverse md:flex-row items-center justify-between gap-8 md:gap-12 py-6 sm:py-8 md:py-12 border-b border-slate-800">
       <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left gap-4 sm:gap-5">
         <span className="w-fit px-4 py-1.5 sm:px-5 sm:py-2 rounded-full border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm md:text-base font-mono font-bold bg-emerald-400/10 shadow-[0_0_15px_rgba(204,189,158,0.15)]">
-          Disponível para oportunidades
+          {t.header.badge}
         </span>
 
         <div>
@@ -24,15 +26,12 @@ export default function Header() {
             Leonardo Tiago
           </h1>
           <p className="text-slate-300 font-mono text-xs sm:text-sm mt-2">
-            Engenharia de Computação • UNIFEI - campus Itabira • Foco em Web &
-            Dados
+            {t.header.subtitle}
           </p>
         </div>
 
         <p className="text-slate-200 text-justify text-lg font-medium leading-relaxed max-w-2xl mt-3">
-          Trajetória composta por liderança estudantil, ensino de programação e
-          projetos de extensão. Atualmente reside em Itabira, com mudança
-          planejada para Belo Horizonte a partir de 2027.
+          {t.header.bio}
         </p>
 
         <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-mono pt-2 sm:pt-4">
@@ -62,7 +61,7 @@ export default function Header() {
             <span
               className={`transition-colors duration-300 ${emailCopied ? "text-emerald-400" : ""}`}
             >
-              {emailCopied ? "Copiado!" : "Email"}
+              {emailCopied ? t.header.emailCopied : t.header.email}
             </span>
           </button>
         </div>
