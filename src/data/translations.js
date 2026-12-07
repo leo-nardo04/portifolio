@@ -12,7 +12,7 @@ export const translations = {
       badge: "Disponível para oportunidades",
       subtitle:
         "Engenharia de Computação • UNIFEI - campus Itabira • Foco em Web & Dados",
-      bio: "Trajetória composta por liderança estudantil, ensino de programação e projetos de extensão. Atualmente reside em Itabira, com mudança planejada para Belo Horizonte a partir de 2027.",
+      bio: "Trajetória composta por liderança estudantil, ensino de programação e projetos de extensão. Possibilidade de trabalhar presencialmente em Itabira e Belo Horizonte.",
       email: "Email",
       emailCopied: "Copiado!",
     },
@@ -45,12 +45,12 @@ export const translations = {
       heading: "Próximos Passos",
       part1: "Busco oportunidades de ",
       highlight:
-        "estágio ou trainee em Engenharia de Software e Análise de Dados",
+        "estágio ou trainee em Análise de Dados e Engenharia de Software",
       part2:
-        " (ou áreas correlatas) na região de Belo Horizonte, com início previsto para 2027. Cursando o último ano de Engenharia de Computação, tenho apenas uma disciplina teórica e ",
+        " (ou áreas correlatas). Cursando o último ano de Engenharia de Computação, tenho apenas uma disciplina teórica e ",
       thesis: "TCC II",
       part3:
-        " pendentes. Isso me garante ampla disponibilidade de horário e foco total para uma imersão real no mercado de trabalho.",
+        " pendentes. Isso me garante ampla disponibilidade de horário e foco total nas demandas do dia a dia.",
     },
     experiences: {
       heading: "Trajetória & Projetos",
@@ -123,7 +123,7 @@ export const translations = {
       badge: "Available for opportunities",
       subtitle:
         "Computer Engineering • UNIFEI - Itabira Campus • Focus on Web & Data",
-      bio: "Background built on student leadership, programming instruction, and university outreach projects. Currently based in Itabira, with a planned relocation to Belo Horizonte starting in 2027.",
+      bio: "Background built on student leadership, programming instruction, and university outreach projects. Available for on-site work in Itabira and Belo Horizonte.",
       email: "Email",
       emailCopied: "Copied!",
     },
@@ -156,12 +156,12 @@ export const translations = {
       heading: "Next Steps",
       part1: "I am seeking ",
       highlight:
-        "internship or trainee opportunities in Software Engineering and Data Analysis",
+        "internship or trainee opportunities in Data Analysis and Software Engineering",
       part2:
-        " (or related fields) in the Belo Horizonte area, starting in 2027. In my final year of Computer Engineering, I have only one theoretical course and ",
+        " (or related fields). In my final year of Computer Engineering, I have only one theoretical course and ",
       thesis: "Senior Thesis II (TCC II)",
       part3:
-        " remaining. This gives me broad schedule availability and full focus for hands-on immersion in the job market.",
+        " remaining. This gives me broad schedule availability and full focus on day-to-day demands.",
     },
     experiences: {
       heading: "Experience & Projects",
