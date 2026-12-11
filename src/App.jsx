@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import { BentoGrid, BentoCard } from "./components/BentoGrid";
 import ExperienceModal from "./components/ExperienceModal";
+import ProjectsSection from "./components/ProjectsSection";
 import { ContainerScroll } from "./components/ContainerScroll";
 import { experiencesByLang } from "./data/experiences";
 import { useLanguage } from "./context/languageContext";
@@ -218,7 +219,10 @@ export default function App() {
         </div>
       </div>
 
-      {/* 4. CARDS DE EXPERIÊNCIAS COM FILTROS */}
+      {/* 4. GALERIA DE PROJETOS */}
+      <ProjectsSection />
+
+      {/* 5. CARDS DE EXPERIÊNCIAS COM FILTROS */}
       <div
         id="experiencias"
         className="w-[90%] max-w-[1400px] mx-auto py-16 flex flex-col gap-6 relative z-10"

@@ -52,8 +52,26 @@ export const translations = {
       part3:
         " pendentes. Isso me garante ampla disponibilidade de horário e foco total nas demandas do dia a dia.",
     },
+    projects: {
+      heading: "Projetos",
+      subtitle:
+        "Sistemas web, modelagem de dados, dashboards analíticos, machine learning e visualizações de pesquisa.",
+      featuredBadge: "Projeto em Destaque",
+      viewDetails: "Ver detalhes e prints",
+      mediaCountSingular: "1 print",
+      mediaCountSuffix: "prints",
+      futureTag: "Em expansão",
+      modal: {
+        closeAriaLabel: "Fechar modal do projeto",
+        galleryHeading: "Prints & Evidências",
+        highlightsHeading: "Destaques Técnicos",
+        stackHeading: "Tecnologias & Ferramentas",
+        expandImage: "Ampliar imagem",
+        closeZoom: "Fechar zoom",
+      },
+    },
     experiences: {
-      heading: "Trajetória & Projetos",
+      heading: "Trajetória",
       viewDetails: "Ver detalhes",
       filters: {
         dev: "Dev",
@@ -163,8 +181,26 @@ export const translations = {
       part3:
         " remaining. This gives me broad schedule availability and full focus on day-to-day demands.",
     },
+    projects: {
+      heading: "Projects",
+      subtitle:
+        "Web applications, relational data modeling, BI dashboards, machine learning, and research visualizations.",
+      featuredBadge: "Featured Project",
+      viewDetails: "View details & screenshots",
+      mediaCountSingular: "1 image",
+      mediaCountSuffix: "images",
+      futureTag: "Expanding",
+      modal: {
+        closeAriaLabel: "Close project modal",
+        galleryHeading: "Screenshots & Evidence",
+        highlightsHeading: "Technical Highlights",
+        stackHeading: "Technologies & Tools",
+        expandImage: "Expand image",
+        closeZoom: "Close zoom",
+      },
+    },
     experiences: {
-      heading: "Experience & Projects",
+      heading: "Experience",
       viewDetails: "View details",
       filters: {
         dev: "Dev",
